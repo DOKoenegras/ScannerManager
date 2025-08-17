@@ -1,0 +1,24 @@
+﻿<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Kodak/" />
+  <Folder Name="/Kodak/ScannerRestApi/">
+    <Project Path="Kodak.ScannerRestApi.Sdk.Tests\Kodak.ScannerRestApi.Sdk.Tests.csproj" />
+    <Project Path="Kodak.ScannerRestApi.Sdk\Kodak.ScannerRestApi.Sdk.csproj" />
+  </Folder>
+  <Folder Name="/Manager/" />
+  <Folder Name="/Manager/Api/">
+    <Project Path="ScannerManager.Api\ScannerManager.Api.csproj" Type="Classic C#">
+      <Configuration Solution="Debug|x64" Project="Debug|Any CPU" />
+      <Configuration Solution="Debug|x86" Project="Debug|Any CPU" />
+      <Configuration Solution="Release|x64" Project="Release|Any CPU" />
+      <Configuration Solution="Release|x86" Project="Release|Any CPU" />
+    </Project>
+  </Folder>
+  <Folder Name="/Manager/Application/" />
+  <Folder Name="/Manager/Domain/" />
+  <Folder Name="/Manager/Infrastructure/" />
+</Solution>

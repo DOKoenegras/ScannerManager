@@ -1,0 +1,300 @@
+{
+	"info": {
+		"_postman_id": "24c45655-8a66-4a69-8761-bf154a3dbabf",
+		"name": "Kodak Scanner",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "6352656"
+	},
+	"item": [
+		{
+			"name": "Scanner",
+			"item": [
+				{
+					"name": "Get scanner status",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{host}}/api/scanner/status",
+							"protocol": "http",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"scanner",
+								"status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get scanner capabilities",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{host}}/api/scanner/capabilities?v2",
+							"protocol": "http",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"scanner",
+								"capabilities"
+							],
+							"query": [
+								{
+									"key": "v2",
+									"value": null
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Session",
+			"item": [
+				{
+					"name": "Metadata",
+					"item": [
+						{
+							"name": "Get metadata",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "SessionId",
+										"value": "{{SessionId}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "http://{{host}}/api/session/metadata/1",
+									"protocol": "http",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"session",
+										"metadata",
+										"1"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Image",
+					"item": [
+						{
+							"name": "Get image",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "SessionId",
+										"value": "{{SessionId}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "http://{{host}}/api/session/image/2",
+									"protocol": "http",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"session",
+										"image",
+										"2"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Start Session",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Set SessionId to environment variable\", function () {\r",
+									"    const response = pm.response.json();\r",
+									"    if (response.SessionId) {\r",
+									"        pm.globals.set(\"SessionId\", response.SessionId);\r",
+									"    } else {\r",
+									"        pm.test(\"SessionId not found in response\");\r",
+									"    }\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"OCPUserName\": \"The Scan Tool\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{host}}/api/session",
+							"protocol": "http",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"session"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Session",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://{{host}}/api/session?SessionId={{SessionId}}",
+							"protocol": "http",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"session"
+							],
+							"query": [
+								{
+									"key": "SessionId",
+									"value": "{{SessionId}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set Config",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "SessionId",
+								"value": "{{SessionId}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"Configuration\": {\r\n        \"DPI\": 300,\r\n        \"ScanSide\": \"Duplex\",\r\n        \"ColorMode\": \"Color\",\r\n        \"SkipBlankPages\": 1\r\n    }\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://{{host}}/api/session",
+							"protocol": "http",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"session"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Start scan",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "SessionId",
+								"value": "{{SessionId}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://{{host}}/api/session/StartScan",
+							"protocol": "http",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"session",
+								"StartScan"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Stop session",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "SessionId",
+								"value": "{{SessionId}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://{{host}}/api/session",
+							"protocol": "http",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"session"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
